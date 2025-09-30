@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhvani Pancholi's - Portfolio</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --soft-green: #6D9773;
+            --deep-green: #0C3B2E;
+            --warm-brown: #BB8A52;
+            --bright-yellow: #FFBA00;
+            --light-bg: #f8f9fa;
+            --dark-bg: #222;
+            --light-text: #333;
+            --dark-text: #fff;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--light-text);
+            transition: all 0.3s ease;
+        }
+
+
+        .hero-section {
+            background: linear-gradient(rgba(12, 59, 46, 0.8), rgba(12, 59, 46, 0.8)),
+                url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .nav-bar {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            margin-left: 15px;
+        }
+
+        .toggle-input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        .toggle-input:checked+.toggle-slider {
+            background-color: var(--warm-brown);
+        }
+
+        .toggle-input:checked+.toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        /* Project card styling */
+        .project-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--soft-green);
+            background: white;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+            border-color: var(--bright-yellow);
+        }
+
+        .section-bg {
+            background-color: #f8f9fa;
+        }
+
+        .section-bg-alt {
+            background-color: var(--soft-green);
+            color: white;
+        }
+
+        .button-primary {
+            background-color: var(--warm-brown);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .button-primary:hover {
+            background-color: var(--bright-yellow);
+            color: var(--deep-green);
+            transform: scale(1.05);
+        }
+
+        .text-highlight {
+            color: var(--bright-yellow);
+        }
+
+        .nav-link {
+            position: relative;
+            padding: 1rem 0.5rem;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--bright-yellow);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .footer {
+            background-color: var(--deep-green);
+            color: white;
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .mobile-menu.active {
+            max-height: 300px;
+        }
+    </style>
+</head>
+
+<body class="font-sans">
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex space-x-4">
+                    <a href="#" class="flex items-center">
+                        <span class="font-bold text-xl text-current">Dhvani Pancholi's Portfolio</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-current">Home</a>
+                    <a href="#about" class="nav-link text-current">About</a>
+                    <a href="#education" class="nav-link text-current">Education</a>
+                    <a href="#skills" class="nav-link text-current">Skills</a>
+                    <a href="#projects" class="nav-link text-current">Projects</a>
+                    <a href="#contact" class="nav-link text-current">Contact</a>
+                    <a href="/static/resume/Dhvani_Python_Resume-1.pdf" download=""
+                        class="nav-link text-current">Download CV</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <div class="toggle-container mr-4">
+                        <span class="mr-2 text-sm">Theme</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" class="toggle-input">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <button class="mobile-menu-button p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu md:hidden">
+            <div class="px-2 pt-2 pb-4 space-y-1">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#education" class="block px-3 py-2 rounded-md text-base font-medium">Education</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium">Skills</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium">Projects</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Rest of your content remains unchanged -->
+    <!-- Home Section -->
+    <section id="home" class="hero-section text-white py-32">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-1">Hi! There <span class="wave">👋🏻</span></h1>
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">I'm Dhvani Pancholi</h1>
+            <p class="text-xl md:text-2xl mb-8"><span class="text-highlight"> Python Developer </span> | <span
+                    class="text-highlight"> Django Enthusiast </span> </p>
+            <div class="flex justify-center space-x-6">
+                <a href="#projects" class="button-primary">
+                    <i class="fas fa-laptop-code mr-2"></i> View Projects
+                </a>
+                <a href="#contact" class="button-primary">
+                    <i class="fas fa-paper-plane mr-2"></i> Get in Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 section-bg-alt">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-bold text-center mb-12 text-white">About Me</h2>
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+                <p class="text-gray-700 text-lg">
+                    I’m a aspiring Python Django Developer with a strong passion for web development and programming.
+                    During my training and projects, I have gained hands-on experience with Python, Django, HTML, CSS,
+                    and SQL, which has helped me build a solid foundation in backend development.
+                </p>
+                <p class="text-gray-700 text-lg mt-4">
+                    I enjoy solving problems, designing logical solutions, and creating web applications that are both
+                    efficient and user-friendly. As a fresher, I am eager to start my professional journey, contribute
+                    to real-world projects, and continuously enhance my skills to grow as a developer.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 section-bg">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-bold text-center mb-12">Education</h2>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- college Card -->
+                <div class="project-card p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-deep-green p-3 rounded-full mr-4">
+                            <i class="fas fa-graduation-cap text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">B.E Information Technology</h3>
+                    </div>
+                    <p class="text-gray-600 ml-4"><i class="fas fa-calendar-alt mr-2"></i>2020-2024</p>
+                    <p class="text-gray-600 ml-4"><i class="fas fa-university mr-2"></i>V.V.P Engineering College,Rajkot
+                    </p>
+                </div>
+
+                <!-- Higher Secondary Card -->
+                <div class="project-card p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-deep-green p-3 rounded-full mr-4">
+                            <i class="fas fa-school text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Higher Secondary</h3>
+                    </div>
+                    <p class="text-gray-600 ml-4"><i class="fas fa-calendar-alt mr-2"></i>2020</p>
+                    <p class="text-gray-600 ml-4"><i class="fas fa-map-marker-alt mr-2"></i>S.K.P School,Rajkot</p>
+                </div>
+
+                <!-- School Card -->
+                <div class="project-card p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-deep-green p-3 rounded-full mr-4">
+                            <i class="fas fa-book text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Secondary</h3>
+                    </div>
+                    <p class="text-gray-600 ml-4"><i class="fas fa-calendar-check mr-2"></i>2018</p>
+                    <p class="text-gray-600 ml-4"><i class="fas fa-map-marker-alt mr-2"></i>Bhushan High School,Rajkot
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-[#f8f9fa] text-black">
+        <div class="container mx-auto px-6 max-w-6xl text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12">My Tech Stack</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8 justify-center">
+                <!-- Python -->
+                <div class="flex flex-col items-center bg-white rounded-xl shadow-lg p-6 hover:scale-105 transition">
+                    <i class="fa-brands fa-python text-6xl md:text-7xl mb-3" style="color:#3776AB"></i>
+                    <span class="mt-2 font-semibold text-lg md:text-xl text-black">Python</span>
+                </div>
+                <!-- HTML -->
+                <div class="flex flex-col items-center bg-white rounded-xl shadow-lg p-6 hover:scale-105 transition">
+                    <i class="fa-brands fa-html5 text-6xl md:text-7xl mb-3" style="color:#e34c26"></i>
+                    <span class="mt-2 font-semibold text-lg md:text-xl text-black">HTML5</span>
+                </div>
+                <!-- CSS -->
+                <div class="flex flex-col items-center bg-white rounded-xl shadow-lg p-6 hover:scale-105 transition">
+                    <i class="fa-brands fa-css3-alt text-6xl md:text-7xl mb-3" style="color:#1572B6"></i>
+                    <span class="mt-2 font-semibold text-lg md:text-xl text-black">CSS3</span>
+                </div>
+                <!-- SQL -->
+                <div class="flex flex-col items-center bg-white rounded-xl shadow-lg p-6 hover:scale-105 transition">
+                    <i class="fa-solid fa-database text-6xl md:text-7xl mb-3" style="color:#f29111"></i>
+                    <span class="mt-2 font-semibold text-lg md:text-xl text-black">SQL</span>
+                </div>
+                <!-- Bootstrap -->
+                <div class="flex flex-col items-center bg-white rounded-xl shadow-lg p-6 hover:scale-105 transition">
+                    <i class="fa-brands fa-bootstrap text-6xl md:text-7xl mb-3" style="color:#7952B3"></i>
+                    <span class="mt-2 font-semibold text-lg md:text-xl text-black">Bootstrap</span>
+                </div>
+                <!-- Django -->
+                <div class="flex flex-col items-center bg-white rounded-xl shadow-lg p-6 hover:scale-105 transition">
+                    <i class="fa-solid fa-leaf text-6xl md:text-7xl mb-3" style="color:#092e20"></i>
+                    <span class="mt-2 font-semibold text-lg md:text-xl text-black">Django</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 section-bg">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <h2 class="text-3xl font-bold text-center mb-12">Projects</h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+
+                <!-- Facial Recognition -->
+                <div class="project-card p-6 rounded-lg bg-white shadow-md">
+                    <img src="/static/imgs/notes.jpg" alt="Facial Recognition"
+                        class="w-full h-48 object-cover rounded-md mb-4">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-deep-green p-3 rounded-full mr-4">
+                            <i class="fas fa-robot text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">NotesApp</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        Developed a Notes Management System with user authentication , CRUD operations, and role-based
+                        admin controls.
+                    </p>
+                    <a href="https://github.com/Dhvani-Pancholi/finalproject" target="_blank"
+                        class="button-primary inline-block">
+                        <i class="fab fa-github mr-2"></i> View on GitHub
+                    </a>
+                </div>
+
+                <!-- Altossa -->
+                <div class="project-card p-6 rounded-lg bg-white shadow-md">
+                    <img src="/static/imgs/coffee.jpg" alt="Altossa Project"
+                        class="w-full h-48 object-cover rounded-md mb-4">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-deep-green p-3 rounded-full mr-4">
+                            <i class="fas fa-couch text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Coffee Shop</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        Built a full-stack Django Coffee Shop web application with responsive UI, order management, and
+                        integrated backend logic..
+                    </p>
+                    <a href="https://github.com/Dhvani-Pancholi/27Dec_Dhvani_Python/tree/main/Django%20Practice%20Proj/coffeeproject"
+                        target="_blank" class="button-primary inline-block">
+                        <i class="fab fa-github mr-2"></i> View on GitHub
+                    </a>
+                </div>
+
+
+                <!-- Portfolio Website -->
+                <div class="project-card p-6 rounded-lg bg-white shadow-md">
+                    <img src="/static/imgs/portfolio.JPG" alt="Portfolio Screenshot"
+                        class="w-full h-48 object-cover rounded-md mb-4">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-deep-green p-3 rounded-full mr-4">
+                            <i class="fas fa-globe text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Portfolio Website</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        A fully responsive portfolio site built with Django and Tailwind CSS. It includes contact
+                        functionality, dark mode, deployment on Render, and GitHub integration.
+                    </p>
+                    <div class="space-y-3">
+                        <a href="https://dishants-portfolio-ykm5.onrender.com" target="_blank"
+                            class="button-primary inline-block w-full text-center">
+                            <i class="fas fa-globe mr-2"></i>Live Website
+                        </a>
+                        <a href="https://github.com/Dishant-V/Django-portfolio.git" target="_blank"
+                            class="button-primary inline-block w-full text-center">
+                            <i class="fab fa-github mr-2"></i>Source Code
+                        </a>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!--contact form-->
+    <section id="contact" class="py-20 bg-green-200 text-black dark:bg-[#1b1f1e] dark:text-white transition">
+        <div class="container mx-auto px-6 max-w-2xl">
+            <h2 class="text-3xl font-bold text-center mb-12">Get In Touch</h2>
+            <div class="bg-white dark:bg-[#2b2b2b] p-8 rounded-lg shadow-lg transition">
+                <form method="POST" class="space-y-6">
+                    {% csrf_token %}
+
+                    <div>
+                        <label for="name" class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">Name</label>
+                        <input type="text" name="name" id="name" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 
+                               rounded-md bg-white text-black placeholder-gray-400
+                               dark:bg-gray-800 dark:text-white dark:placeholder-gray-400
+                               focus:outline-none focus:ring-2 focus:ring-yellow-400 transition">
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">Email</label>
+                        <input type="email" name="email" id="email" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 
+                               rounded-md bg-white text-black placeholder-gray-400
+                               dark:bg-gray-800 dark:text-white dark:placeholder-gray-400
+                               focus:outline-none focus:ring-2 focus:ring-yellow-400 transition">
+                    </div>
+
+                    <div>
+                        <label for="message"
+                            class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">Message</label>
+                        <textarea name="message" id="message" rows="4" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 
+                               rounded-md bg-white text-black placeholder-gray-400
+                               dark:bg-gray-800 dark:text-white dark:placeholder-gray-400
+                               focus:outline-none focus:ring-2 focus:ring-yellow-400 transition"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-yellow-500 text-white font-semibold px-6 py-3 
+                               rounded hover:bg-yellow-600 transition">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer with Social Links -->
+    <footer class="footer py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold mb-6">Connect With Me</h3>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="https://www.linkedin.com/in/dhvanipancholi" target="_blank"
+                    class="hover:text-bright-yellow text-2xl transition">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/Dhvani-Pancholi " target="_blank"
+                    class="hover:text-bright-yellow text-2xl transition">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a class="hover:text-bright-yellow text-2xl transition" target="_blank"
+                    href="mailto:dhvanipancholi7@gmail.com" role="button">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            <p>
+            <pre>Location: Rajkot,Gujarat | Email:dhvanipancholi7@gmail.com </pre>
+            </p>
+            <p class="mt-2">Python & Django Enthusiast</p>
+            <p class="mt-6 text-sm">© 2025 Dhvani Pancholi. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- tailwind cdn -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.querySelector('.mobile-menu-button');
+        const mobileMenu = document.querySelector('.mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Theme toggle — support both desktop and mobile
+        const toggleSwitches = document.querySelectorAll('.toggle-input');
+        const currentTheme = localStorage.getItem('theme');
+
+        if (currentTheme === 'dark-mode') {
+            document.body.classList.add('dark-mode');
+            toggleSwitches.forEach(input => input.checked = true);
+        }
+
+        toggleSwitches.forEach(switchEl => {
+            switchEl.addEventListener('change', function (e) {
+                if (e.target.checked) {
+                    document.body.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark-mode');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    localStorage.setItem('theme', '');
+                }
+                // Sync all toggles
+                toggleSwitches.forEach(input => {
+                    if (input !== e.target) input.checked = e.target.checked;
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
